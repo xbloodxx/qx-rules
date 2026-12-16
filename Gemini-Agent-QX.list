@@ -23,3 +23,8 @@ host, ai.google.dev, 美国自动
 
 # Gemini 关联服务（NotebookLM 与 Gemini 共用账号体系，按需删）
 host, notebooklm.google.com, 美国自动
+
+# Gemini App 实际连接的服务域名（2026-12-16 实测补充）
+host, signaler-pa.googleapis.com, 美国自动
+host, robinfrontend-pa.googleapis.com, 美国自动
+host, app-analytics-services.com, 美国自动
