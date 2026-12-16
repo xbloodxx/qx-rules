@@ -1,0 +1,25 @@
+# NAME: Gemini Agent — Quantumult X 独立分流
+# 用途: 只把 Gemini / AI Studio 相关域名单独走一个策略组，
+#       不干涉原有 Google 分流规则。
+# 用法:
+#   1) 在 [policy] 建一个策略组，名字自定（下面示例叫 美国自动），
+#      里面只放出口能被识别为美国的节点（避开 Cloudflare 出口）。
+#   2) 在 [filter_remote] 引用本文件，并用 force-policy 指向该策略组；
+#      引用行必须排在 Google 规则集之前，QX 按顺序匹配，先命中先走。
+#   3) 或把下面规则行直接抄进 [filter_local]，同样放在 Google 规则前面，
+#      把 美国自动 换成你的策略组名。
+# 注意: 这里只收 Gemini 专属域名，不含 google.com / googleapis.com
+#       等通用域名，避免影响 Gmail、搜索等原有 Google 分流。
+# ============================================================
+
+# Gemini App / 网页版 Agent 入口
+host, gemini.google.com, 美国自动
+host, bard.google.com, 美国自动
+
+# AI Studio 与 Gemini API
+host, aistudio.google.com, 美国自动
+host, generativelanguage.googleapis.com, 美国自动
+host, ai.google.dev, 美国自动
+
+# Gemini 关联服务（NotebookLM 与 Gemini 共用账号体系，按需删）
+host, notebooklm.google.com, 美国自动
